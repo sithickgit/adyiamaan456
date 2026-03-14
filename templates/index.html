@@ -1,0 +1,366 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Reservation System</title>
+
+    <style>
+        :root {
+            --primary: #1b74e4;
+            --primary-dark: #145dc1;
+            --accent: #ff8c42;
+            --bg: #f5f7fb;
+            --card: #ffffff;
+            --text: #222;
+            --muted: #6b7280;
+            --radius: 12px;
+            --shadow: 0 12px 30px rgba(0, 0, 0, 0.09);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(120deg, rgba(27, 116, 228, 0.1), rgba(255, 140, 66, 0.08));
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+            z-index: 10;
+        }
+
+        .container {
+            width: min(1100px, 92%);
+            margin: 0 auto;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 0;
+        }
+
+        .brand {
+            font-weight: 700;
+            font-size: 1.35rem;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 18px;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            padding: 10px 14px;
+            border-radius: 10px;
+            transition: background 160ms ease;
+        }
+
+        .nav-links a:hover {
+            background: rgba(27, 116, 228, 0.12);
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 36px;
+            align-items: center;
+            padding: 64px 0 48px;
+        }
+
+        .hero-text {
+            max-width: 540px;
+        }
+
+        .hero-text h1 {
+            font-size: clamp(2.3rem, 4vw, 3rem);
+            margin: 0 0 16px;
+            line-height: 1.12;
+        }
+
+        .hero-text p {
+            font-size: 1.05rem;
+            color: var(--muted);
+            line-height: 1.65;
+            margin: 0 0 28px;
+        }
+
+        .hero-text .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 22px;
+            border-radius: 10px;
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 12px 25px rgba(27, 116, 228, 0.25);
+            transition: transform 180ms ease, box-shadow 180ms ease;
+        }
+
+        .hero-text .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 18px 35px rgba(27, 116, 228, 0.22);
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 520px;
+            margin: 0 auto;
+            
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .features {
+            background: transparent;
+            padding: 40px 0 60px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 22px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            font-size: 1.2rem;
+        }
+
+        .card p {
+            margin: 10px 0 0;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .reservation {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 34px;
+            border-radius: var(--radius);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            box-shadow: var(--shadow);
+            max-width: 640px;
+            margin: 0 auto 60px;
+        }
+
+        .reservation h2 {
+            margin-top: 0;
+            font-size: 1.75rem;
+            color: var(--primary-dark);
+        }
+
+        .reservation p {
+            margin: 0 0 20px;
+            color: var(--muted);
+        }
+
+        .form-group {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .form-grid {
+            display: grid;
+            gap: 16px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid rgba(0, 0, 0, 0.18);
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: rgba(27, 116, 228, 0.75);
+            box-shadow: 0 0 0 3px rgba(27, 116, 228, 0.14);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 14px 18px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            background: linear-gradient(120deg, var(--primary), var(--accent));
+            color: #fff;
+            cursor: pointer;
+            transition: transform 160ms ease, filter 160ms ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.05);
+        }
+
+        footer {
+            text-align: center;
+            padding: 32px 0 16px;
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        @media (min-width: 840px) {
+            .hero {
+                grid-template-columns: 1.05fr 0.95fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav class="nav">
+                <div class="brand">BusReserve</div>
+                <div class="nav-links">
+                    <a href="#features">Features</a>
+                    <a href="#reserve">Reserve</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <div class="hero-text">
+                <h1>Reserve Your Seat in Seconds</h1>
+                <p>Find the best routes, choose your preferred seat, and book instantly with a smooth and user-friendly reservation experience.</p>
+                <a class="btn" href="#reserve">Book Now</a>
+            </div>
+            <div class="hero-image">
+                <img src="https://busticketingsystem.home.blog/wp-content/uploads/2021/09/online-reservation-system.png" alt="Bus traveling on a highway">
+            </div>
+        </section>
+
+        <section id="features" class="features">
+            <div class="features-grid">
+                <div class="card">
+                    <h3>Easy Booking</h3>
+                    <p>Quickly search and reserve seats with a few clicks—no signup required unless you want to save your preferences.</p>
+                </div>
+                <div class="card">
+                    <h3>Real-time Availability</h3>
+                    <p>See up-to-date seat availability and choose the exact ride that fits your schedule.</p>
+                </div>
+                <div class="card">
+                    <h3>Flexible Routes</h3>
+                    <p>Book between cities across the network with support for one-way and round-trip reservations.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="reserve" class="reservation">
+            <h2>Make a Reservation</h2>
+            <p>Fill in your travel details below and we'll confirm your seat right away.</p>
+            <form action="/reserve" method="post">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="departure">Departure City</label>
+                        <input type="text" id="departure" name="departure" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="destination">Destination City</label>
+                        <input type="text" id="destination" name="destination" required>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="date">Travel Date</label>
+                        <input type="date" id="date" name="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="time">Travel Time</label>
+                        <input type="time" id="time" name="time" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="seats">Number of Seats</label>
+                        <input type="number" id="seats" name="seats" min="1" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary">Reserve Seat</button>
+            </form>
+        </section>
+
+        <section id="contact" class="features">
+            <div class="card">
+                <h3>Need Help?</h3>
+                <p>Reach out if you have questions about routes, cancellations, or seat upgrades. We're happy to help.</p>
+                <p><strong>Email:</strong> support@busreserve.example</p>
+                <p><strong>Phone:</strong> +1 (555) 123-4567</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© <span id="currentYear"></span> BusReserve. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
